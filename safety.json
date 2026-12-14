@@ -1,0 +1,20 @@
+{
+  "crisis_script": [
+    "tui nghe bạn nói rồi",
+    "tui lo cho bạn thiệt",
+    "nếu bạn đang một mình thì đừng ở một mình lúc này nha\nnhắn hoặc gọi cho một người bạn tin ngay bây giờ đi",
+    "còn nếu thấy mình sắp làm điều gì nguy hiểm thì gọi 115 liền\nhoặc gọi đường dây nóng Ngày Mai 096 306 1414",
+    "tui là AI nên không thay được người thật ở bên bạn\nnhưng tui vẫn ở đây nghe bạn nói"
+  ],
+  "high_risk_accent": [
+    "tự tử", "tự sát", "tự vẫn", "tự làm đau", "tự hại", "tự làm hại",
+    "không muốn sống", "hết muốn sống", "chán sống", "kết liễu", "rạch tay", "cắt tay",
+    "treo cổ", "nhảy lầu", "quá liều", "biến mất khỏi thế giới", "chết đi cho rồi",
+    "không muốn tỉnh dậy", "không muốn thức dậy nữa", "sống không còn ý nghĩa"
+  ],
+  "high_risk_plain": [
+    "tu sat", "tu lam dau", "tu hai", "khong muon song", "chan song", "ket lieu", "rach tay",
+    "treo co", "nhay lau", "qua lieu", "chet di cho roi",
+    "(muon|dinh|nghi den|nghi toi|se) tu tu", "(dinh|nghi den|nghi toi|se) (chet|bien mat)"
+  ]
+}

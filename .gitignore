@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.spec
+build/
+dist/
+bauban_meta.json
+safety_changes.log
+presets/history/*.json
