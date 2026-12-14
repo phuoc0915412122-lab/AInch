@@ -72,6 +72,15 @@ class LocalWebHttpTests(unittest.TestCase):
             data = json.loads(response.read().decode("utf-8"))
         self.assertEqual(data["name"], "giong-ban-than")
 
+    def test_only_one_server_can_bind_to_same_port(self):
+        first = web_app.LocalHTTPServer(("localhost", 0), web_app.LocalHandler)
+        try:
+            host, port = first.server_address[:2]
+            with self.assertRaises(OSError):
+                web_app.LocalHTTPServer((host, port), web_app.LocalHandler)
+        finally:
+            first.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()
