@@ -3,11 +3,11 @@
 ## Khởi chạy
 
 1. Nhấp đúp `Run-BauBanChat.bat`.
-2. Giữ cửa sổ dòng lệnh đang mở. App mở trình duyệt tại `http://127.0.0.1:8765`.
+2. Giữ cửa sổ dòng lệnh đang mở. App mở trình duyệt tại `http://localhost:8765`.
 3. Mở Ollama trước khi gửi tin nhắn.
 4. Khi muốn tắt app, nhấn `Ctrl+C` trong cửa sổ dòng lệnh.
 
-Nếu tab trình duyệt báo hết thời gian chờ, hãy kiểm tra cửa sổ dòng lệnh: máy chủ phải còn chạy và đã in dòng `Bạn Bạn Chat đang chạy tại http://127.0.0.1:8765`. Nếu khởi động lỗi, file `.bat` sẽ giữ cửa sổ lại để bạn xem thông báo.
+Nếu tab trình duyệt báo hết thời gian chờ, hãy kiểm tra cửa sổ dòng lệnh: máy chủ phải còn chạy và đã in dòng `Bạn Bạn Chat đang chạy tại http://localhost:8765`. Nếu khởi động lỗi, file `.bat` sẽ giữ cửa sổ lại để bạn xem thông báo.
 
 Máy dùng Python 3.10 theo hướng dẫn. File `.bat` ưu tiên Python cài tại `%LOCALAPPDATA%\Python\pythoncore-3.10-64\python.exe`, nếu không thấy thì gọi lệnh `python` trong PATH. App chỉ dùng thư viện chuẩn, không cần `pip install`.
 
@@ -16,7 +16,7 @@ Máy dùng Python 3.10 theo hướng dẫn. File `.bat` ưu tiên Python cài t�
 - Chat bằng giao diện web, Enter để gửi, Shift+Enter để xuống dòng, có nút gửi lại và tạo cuộc trò chuyện mới.
 - Chỉnh chỉ dẫn hệ thống, ví dụ nhiều dòng, model, tham số và bộ lọc. Áp dụng ngay hoặc lưu thành preset.
 - Lưu, tải, đổi tên, xóa preset; giữ tối đa 10 bản lịch sử cho mỗi preset.
-- Máy chủ chỉ lắng nghe trên loopback `127.0.0.1:8765`, không truy cập từ thiết bị khác.
+- Máy chủ chỉ lắng nghe trên loopback `localhost:8765`, không truy cập từ thiết bị khác.
 - Chỉ gửi request tới Ollama tại `http://localhost:11434`.
 - Nội dung chat chỉ trong bộ nhớ, không ghi ra file. Bộ đếm, preset và log chỉnh sửa lớp an toàn được lưu riêng.
 - Kiểm tra nguy cơ luôn chạy trước model. Không có công tắc tắt lớp an toàn.
@@ -25,7 +25,7 @@ Máy dùng Python 3.10 theo hướng dẫn. File `.bat` ưu tiên Python cài t�
 
 ```mermaid
 flowchart LR
-    B["Trình duyệt<br/>127.0.0.1:8765"] --> W["web_app.py<br/>máy chủ local"]
+    B["Trình duyệt<br/>localhost:8765"] --> W["web_app.py<br/>máy chủ local"]
     W --> C["core.py<br/>kiểm tra nguy cơ<br/>lọc câu trả lời"]
     W --> P["presets.py<br/>preset và lịch sử"]
     W --> S["safety.json<br/>kịch bản và từ khóa"]

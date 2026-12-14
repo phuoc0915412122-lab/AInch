@@ -51,10 +51,10 @@ class LocalWebHttpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         web_app.STARTUP_STATUS = "kiểm tra"
-        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), web_app.LocalHandler)
+        cls.server = ThreadingHTTPServer(("localhost", 0), web_app.LocalHandler)
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
-        cls.base = "http://127.0.0.1:" + str(cls.server.server_port)
+        cls.base = "http://localhost:" + str(cls.server.server_port)
 
     @classmethod
     def tearDownClass(cls):

@@ -2,7 +2,7 @@
 
 ## Link truy cập
 
-[**Mở Bạn Bạn Chat**](http://127.0.0.1:8765)
+[**Mở Bạn Bạn Chat**](http://localhost:8765)
 
 Link chỉ mở được khi máy chủ đang chạy trên máy của bạn. Nhấp đúp [Run-BauBanChat.bat](Run-BauBanChat.bat); ứng dụng sẽ khởi động và tự mở trình duyệt.
 
@@ -29,7 +29,7 @@ Mở Ollama trước khi gửi tin. Để tắt ứng dụng, nhấn `Ctrl+C` tr
 
 ```mermaid
 flowchart LR
-    B["Trình duyệt<br/>127.0.0.1:8765"] --> W["web_app.py<br/>máy chủ local"]
+    B["Trình duyệt<br/>localhost:8765"] --> W["web_app.py<br/>máy chủ local"]
     W --> C["core.py<br/>kiểm tra nguy cơ<br/>lọc câu trả lời"]
     W --> P["presets.py<br/>preset và lịch sử"]
     W --> S["safety.json<br/>kịch bản và từ khóa"]
@@ -40,7 +40,7 @@ flowchart LR
 
 - `app.py`: điểm khởi chạy bản web.
 - `Run-BauBanChat.bat`: cách mở nhanh trên Windows.
-- `web_app.py`: phục vụ trang web trên loopback `127.0.0.1`, xử lý chat, preset và cấu hình an toàn.
+- `web_app.py`: phục vụ trang web trên loopback `localhost`, xử lý chat, preset và cấu hình an toàn.
 - `web/index.html`: giao diện và tương tác trong trình duyệt.
 - `core.py`: logic nhận diện nguy cơ và lọc câu trả lời. Tin nguy hiểm được xử lý trước khi gọi model.
 - `ollama_api.py`: gọi danh sách model và API chat của Ollama cục bộ.
@@ -54,7 +54,7 @@ flowchart LR
 
 ## Riêng tư và kết nối
 
-- Máy chủ web chỉ lắng nghe trên `127.0.0.1`; thiết bị khác không truy cập được.
+- Máy chủ web chỉ lắng nghe trên loopback `localhost`; thiết bị khác không truy cập được.
 - App chỉ gọi Ollama tại `http://localhost:11434`.
 - Nội dung chat chỉ nằm trong bộ nhớ của trình duyệt và tiến trình app; không được ghi vào file.
 - Preset, bộ đếm và nhật ký thay đổi cấu hình an toàn được lưu riêng.
